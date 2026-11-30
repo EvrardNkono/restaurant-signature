@@ -36,7 +36,12 @@ export default function ServiceNotice() {
   if (!visible) return null;
 
   return (
-    <div className="service-notice-overlay" role="dialog" aria-modal="true" aria-labelledby="service-notice-title">
+    <div
+      className="service-notice-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="service-notice-title"
+    >
       <div className="service-notice-card">
         <div className="service-notice-icon">🍽️</div>
         <h2 id="service-notice-title">Toutes nos excuses</h2>
@@ -47,11 +52,13 @@ export default function ServiceNotice() {
           d’entre vous.
         </p>
         <p>
-          Soyez assurés que le Restaurant Signature restera toujours un havre de
-          paix pour vous, et que votre satisfaction demeure, plus que jamais,
-          notre priorité.
+          Soyez rassurés que le Restaurant Signature réouvrira le mardi 1er
+          décembre aux heures habituelles.
         </p>
-        <p className="service-notice-sign">Merci de votre confiance et de votre compréhension.<br />— L’équipe du Restaurant Signature</p>
+        <p className="service-notice-sign">
+          Merci de votre confiance et de votre compréhension.
+          <br />— L’équipe du Restaurant Signature
+        </p>
         <button type="button" className="service-notice-btn" onClick={close}>
           J’ai bien compris
         </button>
