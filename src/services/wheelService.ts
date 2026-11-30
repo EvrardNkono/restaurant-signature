@@ -16,19 +16,13 @@ export interface WheelSettings {
 
 // ==================== RÉCUPÉRER LES SETTINGS ====================
 export const getWheelSettings = async (): Promise<WheelSettings> => {
-  try {
-    const response = await axios.get(`${BASE_URL}/wheel/settings`);
-    return response.data.data;
-  } catch (error) {
-    console.error('Erreur getWheelSettings:', error);
-    // Retourner les valeurs par défaut en cas d'erreur
-    return {
-      isActive: true,
-      title: "🎡 Tentez votre chance",
-      subtitle: "Gagnez des plats offerts !",
-      buttonText: "Jouer"
-    };
-  }
+  // Anti-cache : on veut toujours l'état réel du jeu (actif / inactif)
+  const response = await axios.get(`${BASE_URL}/wheel/settings`, {
+    params: { _t: Date.now() },
+    headers: { 'Cache-Control': 'no-cache' },
+  });
+  // Pas de valeur par défaut "actif" en cas d'erreur : l'appelant décide.
+  return response.data.data;
 };
 
 // ==================== METTRE À JOUR LES SETTINGS ====================

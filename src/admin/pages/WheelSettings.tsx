@@ -45,7 +45,8 @@ export default function WheelSettings() {
     setIsLoading(true);
     setError(null);
     try {
-      await updateWheelSettings(settings);
+      const { isActive: _ignored, ...textSettings } = settings;
+      await updateWheelSettings(textSettings); // isActive se change uniquement via le bouton on/off
       setIsSaved(true);
       setTimeout(() => setIsSaved(false), 3000);
       

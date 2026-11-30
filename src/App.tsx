@@ -18,6 +18,7 @@ import FloatingOrder from "./components/home/FloatingOrder";
 import MobileActionBar from "./components/MobileActionBar"; // 📱 Barre Commander / Réserver / Appeler (mobile)
 import { CartProvider } from "./context/CartContext";
 import InstallButton from './components/InstallButton';
+import ServiceNotice from "./components/ServiceNotice"; // 📢 Message d'excuses temporaire
 
 // NOUVEAU : Import du Social Floating Button
 import SocialFloatingButton from './components/SocialFloatingButton';
@@ -86,7 +87,7 @@ const QUIZ_API_URL = `${BASE_URL}/quiz`;
 
 export default function AppRouter() {
   const [showWheel, setShowWheel] = useState(false);
-  const [isWheelActive, setIsWheelActive] = useState(true);
+  const [isWheelActive, setIsWheelActive] = useState(false); // masquée tant que le serveur n'a pas confirmé "actif"
 
   // --- STATE DU QUIZ POPUP ---
   const [showQuizPopup, setShowQuizPopup] = useState(false);
@@ -99,9 +100,10 @@ export default function AppRouter() {
     const fetchSettings = async () => {
       try {
         const settings = await getWheelSettings();
-        setIsWheelActive(settings.isActive);
+        setIsWheelActive(settings.isActive === true);
       } catch (error) {
         console.error('Erreur chargement settings wheel:', error);
+        setIsWheelActive(false); // en cas d'erreur, on masque la roue (jamais l'inverse)
       }
     };
     fetchSettings();
@@ -218,6 +220,9 @@ export default function AppRouter() {
               path="/*"
               element={
                 <>
+                  {/* 📢 Message d'excuses (service du 28/11/2026) - visible 1 semaine */}
+                  <ServiceNotice />
+
                   {/* Popup publicitaire existant */}
                   <AdPopup />
 
