@@ -38,17 +38,48 @@ export function categoryMeta(name: string, univers: Univers): { rank: number; Ic
   return univers === "Boissons" ? { rank: 60, Icon: GlassWater } : { rank: 25, Icon: Utensils };
 }
 
-// Tri stable : à rang égal, l'ordre d'origine est conservé
-export function sortCategoryNames(names: string[], univers: Univers): string[] {
-  return [...names].sort((a, b) => categoryMeta(a, univers).rank - categoryMeta(b, univers).rank);
+// Rang choisi par l'administrateur (champ « order » de la catégorie).
+// Une catégorie SANS rang (anciennes données) passe après celles qui en ont un
+// et garde l'ancien classement automatique par nom.
+export type CategoryOrders = Record<string, number | null | undefined>;
+
+const hasOrder = (o: unknown): o is number => typeof o === "number" && Number.isFinite(o);
+
+function sortKey(name: string, univers: Univers, orders?: CategoryOrders): [number, number] {
+  const o = orders?.[name];
+  return hasOrder(o) ? [0, o] : [1, categoryMeta(name, univers).rank];
 }
 
-export function sortPlatsByCategory<T extends { category?: { name?: string } | null }>(plats: T[], univers: Univers): T[] {
-  const rank = (p: T) => categoryMeta(p.category?.name ?? "", univers).rank;
+function compareKeys(a: [number, number], b: [number, number]) {
+  return a[0] - b[0] || a[1] - b[1];
+}
+
+// Tri stable : à rang égal, l'ordre d'origine est conservé
+export function sortCategoryNames(names: string[], univers: Univers, orders?: CategoryOrders): string[] {
+  return [...names].sort((a, b) => compareKeys(sortKey(a, univers, orders), sortKey(b, univers, orders)));
+}
+
+type PlatLike = { category?: { name?: string; order?: number | null } | null };
+
+export function sortPlatsByCategory<T extends PlatLike>(plats: T[], univers: Univers): T[] {
+  const key = (p: T) => {
+    const name = p.category?.name ?? "";
+    return sortKey(name, univers, { [name]: p.category?.order });
+  };
   return [...plats].sort((a, b) => {
-    const diff = rank(a) - rank(b);
+    const diff = compareKeys(key(a), key(b));
     if (diff !== 0) return diff;
     // même rang : on regroupe quand même les plats d'une même catégorie
     return (a.category?.name ?? "").localeCompare(b.category?.name ?? "", "fr");
   });
+}
+
+// Construit { nomCategorie: rang } à partir des plats (la catégorie est jointe à chaque plat)
+export function ordersFromPlats(plats: PlatLike[]): CategoryOrders {
+  const map: CategoryOrders = {};
+  plats.forEach((p) => {
+    const n = p.category?.name;
+    if (n && hasOrder(p.category?.order)) map[n] = p.category!.order;
+  });
+  return map;
 }

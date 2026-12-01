@@ -212,3 +212,30 @@
     font-size: 1.6rem;
   }
 }
+
+/* --- RANG D'AFFICHAGE --- */
+.input-group-rank { flex: 0 0 140px; min-width: 120px; }
+.cat-rank { white-space: nowrap; }
+.rank-input {
+  width: 56px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #FCF9F5;
+  padding: 8px 4px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.95rem;
+}
+.rank-input:focus { border-color: #D4AF37; background: rgba(212, 175, 55, 0.08); }
+.rank-arrow {
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #D4AF37;
+  border-radius: 6px;
+  width: 28px; height: 28px;
+  margin: 0 4px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.rank-arrow:hover { background: rgba(212, 175, 55, 0.15); }

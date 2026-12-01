@@ -51,6 +51,7 @@ import Dashboard from "./admin/pages/Dashboard";
 import MenuManager from "./admin/pages/MenuManager";
 import Orders from "./admin/pages/Orders";
 import Appearance from "./admin/pages/Appearance";
+import NoticeManager from "./admin/pages/NoticeManager"; // 📢 Message d'information (admin)
 import SocialHub from "./admin/pages/SocialHub"; 
 import CategoryManager from "./admin/pages/CategoryManager"; 
 import AccompanimentManager from "./admin/pages/AccompanimentManager"; 
@@ -220,7 +221,7 @@ export default function AppRouter() {
               path="/*"
               element={
                 <>
-                  {/* 📢 Message d'excuses (service du 28/11/2026) - visible 1 semaine */}
+                  {/* 📢 Message d'information géré depuis l'admin (activé/désactivé + texte) */}
                   <ServiceNotice />
 
                   {/* Popup publicitaire existant */}
@@ -288,6 +289,7 @@ export default function AppRouter() {
               <Route path="orders" element={<Orders />} />
               <Route path="reservations" element={<Reservations />} />
               <Route path="appearance" element={<Appearance />} />
+              <Route path="notice" element={<NoticeManager />} />
               <Route path="social" element={<SocialHub />} />
               <Route path="wheel" element={<WheelSettings />} /> {/* 🎡 Page admin du jeu */}
               <Route path="blog" element={<BlogManager />} /> {/* 📰 Page admin du blog */}

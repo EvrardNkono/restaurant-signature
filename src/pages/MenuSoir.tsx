@@ -13,7 +13,7 @@ import BillPopup from "../components/BillPopup";
 import { useRestaurantHours } from "../hooks/useRestaurantHours";
 import CategoryBar from "../components/menu/CategoryBar";
 import SectionHeading from "../components/menu/SectionHeading";
-import { sortPlatsByCategory } from "../utils/categoryOrder";
+import { sortPlatsByCategory, ordersFromPlats } from "../utils/categoryOrder";
 
 // --- CONFIGURATION ---
 const isLocal = window.location.hostname === "localhost";
@@ -91,6 +91,7 @@ interface Category {
   name: string;
   univers: "Cuisine" | "Boissons";
   active: boolean;
+  order?: number;
 }
 
 interface Accompaniment {
@@ -265,6 +266,8 @@ export default function MenuSoir() {
 
   // --- FILTRAGE ---
   const platsDuSoir = useMemo(() => allPlats?.filter(p => p.showInMenuSoir === true) || [], [allPlats]);
+
+  const categoryOrders = useMemo(() => ordersFromPlats(platsDuSoir), [platsDuSoir]);
 
   const currentCategories = useMemo(() => [
     "Tous",
@@ -442,12 +445,12 @@ export default function MenuSoir() {
           </div>
         </div>
         
-        <CategoryBar categories={currentCategories as string[]} active={filter} onSelect={setFilter} items={platsDuSoir.filter((p) => p.category?.univers === univers)} univers={univers} variant="dark" />
+        <CategoryBar categories={currentCategories as string[]} active={filter} onSelect={setFilter} items={platsDuSoir.filter((p) => p.category?.univers === univers)} univers={univers} orders={categoryOrders} variant="dark" />
 
         <div className="menu-grid">
           {platsFiltres.map(plat => (
             <Fragment key={plat._id}>
-            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} variant="dark" />
+            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} orders={categoryOrders} variant="dark" />
             <div className="menu-card-outer soir-variant readonly-card">
               <div className="menu-card-inner">
                 <div className="card-face-soir card-front-soir">
@@ -543,7 +546,7 @@ export default function MenuSoir() {
         </div>
       </div>
 
-      <CategoryBar categories={currentCategories as string[]} active={filter} onSelect={setFilter} items={platsDuSoir.filter((p) => p.category?.univers === univers)} univers={univers} variant="dark" disabled={isAnyDrawerOpen} />
+      <CategoryBar categories={currentCategories as string[]} active={filter} onSelect={setFilter} items={platsDuSoir.filter((p) => p.category?.univers === univers)} univers={univers} orders={categoryOrders} variant="dark" disabled={isAnyDrawerOpen} />
 
       <div className="menu-grid">
         {platsFiltres.map(plat => {
@@ -575,7 +578,7 @@ export default function MenuSoir() {
 
           return (
             <Fragment key={plat._id}>
-            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} variant="dark" />
+            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} orders={categoryOrders} variant="dark" />
             <div className={`menu-card-outer soir-variant ${isExpanding ? "is-expanded" : ""}`}>
               <div className={`menu-card-inner ${isFlipped ? "is-flipped" : ""}`}>
                 

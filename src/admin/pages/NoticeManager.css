@@ -1,0 +1,57 @@
+.notice-manager { padding: 20px; color: #FCF9F5; max-width: 800px; margin: 0 auto; }
+.notice-card {
+  background: #1A1514;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.notice-switch { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+.notice-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.notice-track {
+  width: 52px; height: 28px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative; transition: 0.25s; flex-shrink: 0;
+}
+.notice-thumb {
+  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: #FCF9F5; transition: 0.25s;
+}
+.notice-switch input:checked + .notice-track { background: #D4AF37; }
+.notice-switch input:checked + .notice-track .notice-thumb { transform: translateX(24px); }
+.notice-switch input:focus-visible + .notice-track { outline: 2px solid #D4AF37; outline-offset: 2px; }
+.notice-switch-text { font-weight: 600; }
+.notice-field { display: flex; flex-direction: column; gap: 8px; }
+.notice-field label {
+  color: #D4AF37; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;
+}
+.notice-field input, .notice-field textarea {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: white; padding: 12px 15px; border-radius: 6px;
+  font-size: 0.95rem; font-family: inherit; outline: none; resize: vertical;
+}
+.notice-field input:focus, .notice-field textarea:focus {
+  border-color: #D4AF37; background: rgba(212, 175, 55, 0.08);
+}
+.notice-field small { text-align: right; opacity: 0.6; }
+.notice-preview {
+  border: 1px dashed rgba(212, 175, 55, 0.35); border-radius: 8px; padding: 16px 18px;
+}
+.notice-preview-label {
+  display: block; color: #D4AF37; font-size: 0.7rem; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.notice-preview h3 { margin: 0 0 8px; font-family: 'Playfair Display', serif; }
+.notice-preview p { margin: 0 0 8px; line-height: 1.5; }
+.notice-empty { opacity: 0.5; font-style: italic; }
+.notice-save {
+  align-self: flex-end; background: #D4AF37; color: #1A1514; border: none;
+  padding: 12px 25px; border-radius: 6px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+  font-size: 0.8rem; letter-spacing: 1px;
+}
+.notice-save:disabled { opacity: 0.6; cursor: wait; }

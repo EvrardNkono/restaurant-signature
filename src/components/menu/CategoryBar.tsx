@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import { categoryMeta, sortCategoryNames } from "../../utils/categoryOrder";
-import type { Univers } from "../../utils/categoryOrder";
+import type { Univers, CategoryOrders } from "../../utils/categoryOrder";
 import "./menuNav.css";
 
 interface Props {
@@ -12,17 +12,18 @@ interface Props {
   onSelect: (cat: string) => void;
   items: { category?: { name?: string } | null }[];       // plats de l'univers affiché (pour les compteurs)
   univers: Univers;
+  orders?: CategoryOrders;                                // rang choisi dans l'admin (optionnel)
   variant?: "light" | "dark";
   disabled?: boolean;
 }
 
-export default function CategoryBar({ categories, active, onSelect, items, univers, variant = "light", disabled = false }: Props) {
+export default function CategoryBar({ categories, active, onSelect, items, univers, orders, variant = "light", disabled = false }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ left: false, right: false });
 
   const ordered = useMemo(
-    () => sortCategoryNames(categories.filter((c) => c !== "Tous"), univers),
-    [categories, univers]
+    () => sortCategoryNames(categories.filter((c) => c !== "Tous"), univers, orders),
+    [categories, univers, orders]
   );
 
   const counts = useMemo(() => {

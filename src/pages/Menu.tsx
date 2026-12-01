@@ -16,7 +16,7 @@ import { useRestaurantHours } from "../hooks/useRestaurantHours";
 import { useNavigate } from "react-router-dom";
 import CategoryBar from "../components/menu/CategoryBar";
 import SectionHeading from "../components/menu/SectionHeading";
-import { sortPlatsByCategory } from "../utils/categoryOrder";
+import { sortPlatsByCategory, ordersFromPlats } from "../utils/categoryOrder";
 
 // --- CONFIGURATION ---
 const isLocal = window.location.hostname === "localhost";
@@ -192,6 +192,7 @@ interface Category {
   name: string;
   univers: "Cuisine" | "Boissons";
   active: boolean;
+  order?: number;
 }
 
 interface Accompaniment {
@@ -404,6 +405,8 @@ export default function Menu() {
     (supplementsList?.filter(s => s.active) || []).sort((a, b) => a.name.localeCompare(b.name)), 
   [supplementsList]);
 
+  const categoryOrders = useMemo(() => ordersFromPlats(platsDeLaPeriode), [platsDeLaPeriode]);
+
   const currentCategories = useMemo(() => [
     "Tous",
     ...Array.from(new Set(
@@ -605,13 +608,13 @@ export default function Menu() {
             </div>
           </div>
         </div>
-        <CategoryBar categories={currentCategories} active={filter} onSelect={setFilter} items={platsDeLaPeriode.filter((p) => p.category?.univers === univers)} univers={univers} variant="light" />
+        <CategoryBar categories={currentCategories} active={filter} onSelect={setFilter} items={platsDeLaPeriode.filter((p) => p.category?.univers === univers)} univers={univers} orders={categoryOrders} variant="light" />
         
         {/* Carte en lecture seule (commandes désactivées) */}
         <div className="menu-grid-enhanced menu-readonly">
           {platsFiltres.map((plat, index) => (
             <Fragment key={plat._id}>
-            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} variant="light" />
+            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} orders={categoryOrders} variant="light" />
             <div className="menu-card-enhanced readonly" style={{ animationDelay: `${index * 0.03}s` }}>
               <div className="card-perspective">
                 <div className="card-front-enhanced">
@@ -796,7 +799,7 @@ export default function Menu() {
       </div>
 
       {/* CATÉGORIES */}
-      <CategoryBar categories={currentCategories} active={filter} onSelect={setFilter} items={platsDeLaPeriode.filter((p) => p.category?.univers === univers)} univers={univers} variant="light" />
+      <CategoryBar categories={currentCategories} active={filter} onSelect={setFilter} items={platsDeLaPeriode.filter((p) => p.category?.univers === univers)} univers={univers} orders={categoryOrders} variant="light" />
 
       {searchTerm && (
         <div className="search-results-enhanced">
@@ -834,7 +837,7 @@ export default function Menu() {
 
             return (
               <Fragment key={plat._id}>
-              <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} variant="light" />
+              <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} orders={categoryOrders} variant="light" />
               <div 
                 className={`menu-card-enhanced ${isExpanding ? "expanded" : ""} ${isHovered ? "hovered" : ""}`}
                 onMouseEnter={() => setHoveredCard(plat._id)}

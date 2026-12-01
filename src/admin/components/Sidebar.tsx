@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Utensils, Image as ImageIcon, ShoppingBag, LogOut, Zap,
   Tags, ListPlus, PlusSquare, Smartphone, Gift, Newspaper, Brain,
-  Megaphone, Search, ChevronDown, MessageCircle, CalendarCheck,
+  Megaphone, Bell, Search, ChevronDown, MessageCircle, CalendarCheck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import usePendingReservations from "../hooks/usePendingReservations";
@@ -44,6 +44,7 @@ const GROUPS: Group[] = [
     icon: Megaphone,
     items: [
       { path: "/admin/appearance", icon: ImageIcon, label: "Apparence et pub", hint: "Visuels et bannières" },
+      { path: "/admin/notice", icon: Bell, label: "Message d'information", hint: "Excuses, annonces aux clients" },
       { path: "/admin/social", icon: Zap, label: "Social Broadcaster", hint: "Publier sur les réseaux" },
       { path: "/admin/whatsapp", icon: MessageCircle, label: "WhatsApp", hint: "Message à plusieurs clients" },
       { path: "/admin/blog", icon: Newspaper, label: "Blog", hint: "Articles du site" },
