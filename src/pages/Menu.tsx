@@ -614,7 +614,7 @@ export default function Menu() {
         <div className="menu-grid-enhanced menu-readonly">
           {platsFiltres.map((plat, index) => (
             <Fragment key={plat._id}>
-            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} orders={categoryOrders} variant="light" />
+            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} variant="light" />
             <div className="menu-card-enhanced readonly" style={{ animationDelay: `${index * 0.03}s` }}>
               <div className="card-perspective">
                 <div className="card-front-enhanced">
@@ -837,7 +837,7 @@ export default function Menu() {
 
             return (
               <Fragment key={plat._id}>
-              <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} orders={categoryOrders} variant="light" />
+              <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous" && !searchTerm} univers={univers} variant="light" />
               <div 
                 className={`menu-card-enhanced ${isExpanding ? "expanded" : ""} ${isHovered ? "hovered" : ""}`}
                 onMouseEnter={() => setHoveredCard(plat._id)}

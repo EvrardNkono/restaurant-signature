@@ -450,7 +450,7 @@ export default function MenuSoir() {
         <div className="menu-grid">
           {platsFiltres.map(plat => (
             <Fragment key={plat._id}>
-            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} orders={categoryOrders} variant="dark" />
+            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} variant="dark" />
             <div className="menu-card-outer soir-variant readonly-card">
               <div className="menu-card-inner">
                 <div className="card-face-soir card-front-soir">
@@ -578,7 +578,7 @@ export default function MenuSoir() {
 
           return (
             <Fragment key={plat._id}>
-            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} orders={categoryOrders} variant="dark" />
+            <SectionHeading list={platsFiltres} plat={plat} show={filter === "Tous"} univers={univers} variant="dark" />
             <div className={`menu-card-outer soir-variant ${isExpanding ? "is-expanded" : ""}`}>
               <div className={`menu-card-inner ${isFlipped ? "is-flipped" : ""}`}>
                 
