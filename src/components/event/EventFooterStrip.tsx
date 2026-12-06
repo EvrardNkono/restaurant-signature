@@ -7,8 +7,8 @@ export default function EventFooterStrip() {
   return (
     <div className="ev-footer-strip">
       <p>
-        <span className="ev-footer-script">{EVENT.artist} {EVENT.name}</span>
-        <span> — {EVENT.kind} · {EVENT.dateLabel} · {EVENT.timeLabel}</span>
+        <span className="ev-footer-script">{EVENT.title}</span>
+        <span> — {EVENT.dateLabel} · {EVENT.timeLabel} · {EVENT.price} {EVENT.priceNote}</span>
       </p>
       <div className="ev-footer-links">
         <a href={`tel:${EVENT.phoneTel}`}>{EVENT.phoneDisplay}</a>

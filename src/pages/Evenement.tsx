@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, CalendarDays, Clock, MapPin, Utensils, Share2, Navigation, Check } from "lucide-react";
-import { EVENT, isEventActive, mapsUrl } from "../config/event";
+import { Phone, CalendarDays, Clock, MapPin, Utensils, Share2, Navigation, Check, Tag } from "lucide-react";
+import { EVENT, EVENT_FULL_NAME, isEventActive, mapsUrl } from "../config/event";
 import EventCountdown from "../components/event/EventCountdown";
 import "./evenement.css";
 
@@ -11,7 +11,7 @@ export default function Evenement() {
   // Titre de l'onglet + données structurées « Event » pour Google
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = `${EVENT.artist} ${EVENT.name} — ${EVENT.kind} | Restaurant Signature Melun`;
+    document.title = `${EVENT_FULL_NAME} le 12 décembre | Restaurant Signature Melun`;
 
     const ld = document.createElement("script");
     ld.type = "application/ld+json";
@@ -19,7 +19,7 @@ export default function Evenement() {
     ld.text = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Event",
-      name: `${EVENT.artist} ${EVENT.name} — ${EVENT.kind}`,
+      name: EVENT_FULL_NAME,
       description: EVENT.tagline,
       startDate: EVENT.startISO,
       endDate: EVENT.endISO,
@@ -29,7 +29,7 @@ export default function Evenement() {
       location: {
         "@type": "Restaurant",
         name: EVENT.venue,
-        servesCuisine: "Afro-Caribéenne",
+        servesCuisine: "Cuisine afro-caribéenne",
         telephone: EVENT.phoneTel,
         address: {
           "@type": "PostalAddress",
@@ -38,6 +38,14 @@ export default function Evenement() {
           addressLocality: "Melun",
           addressCountry: "FR",
         },
+      },
+      offers: {
+        "@type": "Offer",
+        price: String(EVENT.priceNumber),
+        priceCurrency: "EUR",
+        availability: "https://schema.org/LimitedAvailability",
+        url: `${EVENT.website}${EVENT.path}`,
+        validFrom: "2026-12-01T00:00:00+01:00",
       },
       organizer: { "@type": "Organization", name: EVENT.venue, url: EVENT.website },
     });
@@ -51,7 +59,7 @@ export default function Evenement() {
 
   const share = async () => {
     const url = window.location.href;
-    const data = { title: `${EVENT.artist} ${EVENT.name} — ${EVENT.kind}`, text: `${EVENT.dateLabel}, ${EVENT.timeLabel} au ${EVENT.venue}`, url };
+    const data = { title: EVENT_FULL_NAME, text: `${EVENT.dateLabel}, ${EVENT.timeLabel}, ${EVENT.price} ${EVENT.priceNote} au ${EVENT.venue}`, url };
     try {
       if (navigator.share) {
         await navigator.share(data);
@@ -82,19 +90,19 @@ export default function Evenement() {
           <div className="evp-poster">
             <img
               src={EVENT.poster}
-              alt={`Affiche : ${EVENT.artist} ${EVENT.name}, ${EVENT.kind}, ${EVENT.dateLabel}, ${EVENT.timeLabel}`}
-              width={1054}
-              height={1492}
+              alt={`Affiche : ${EVENT_FULL_NAME}, ${EVENT.dateLabel}, ${EVENT.timeLabel}, ${EVENT.price} ${EVENT.priceNote}`}
+              width={1024}
+              height={1024}
             />
           </div>
 
           <div className="evp-info">
-            <p className="ev-eyebrow">{EVENT.announce} · Restaurant Signature présente</p>
+            <p className="ev-eyebrow">{EVENT.announce}</p>
             <h1 className="ev-title">
-              <span className="ev-script">{EVENT.artist}</span>
-              <span className="ev-prelude">{EVENT.name}</span>
+              <span className="ev-script ev-script--title">{EVENT.title}</span>
+              <span className="ev-prelude">{EVENT.subtitle}</span>
             </h1>
-            <p className="ev-kind">{EVENT.kind}</p>
+            <p className="ev-kind">{EVENT.teaser}</p>
             <div className="ev-rule" aria-hidden="true" />
             <p className="ev-tagline">{EVENT.tagline}</p>
 
@@ -104,13 +112,14 @@ export default function Evenement() {
             <div className="evp-cards">
               <div className="evp-card"><CalendarDays size={22} aria-hidden="true" /><div><small>Date</small><strong>{EVENT.dateLabel}</strong></div></div>
               <div className="evp-card"><Clock size={22} aria-hidden="true" /><div><small>Heure</small><strong>{EVENT.timeLabel}</strong></div></div>
-              <div className="evp-card"><Utensils size={22} aria-hidden="true" /><div><small>Cuisine</small><strong>{EVENT.cuisine}</strong></div></div>
+              <div className="evp-card evp-card--price"><Tag size={22} aria-hidden="true" /><div><small>Prix</small><strong>{EVENT.price} <em>{EVENT.priceNote}</em></strong></div></div>
+              <div className="evp-card"><Utensils size={22} aria-hidden="true" /><div><small>Au programme</small><strong>{EVENT.highlights.join(" · ")}</strong></div></div>
               <div className="evp-card"><MapPin size={22} aria-hidden="true" /><div><small>Lieu</small><strong>{EVENT.address}</strong></div></div>
             </div>
 
             <div className="ev-actions">
               <a className="ev-btn ev-btn--gold" href={`tel:${EVENT.phoneTel}`}>
-                <Phone size={16} aria-hidden="true" /> Réserver · {EVENT.phoneDisplay}
+                <Phone size={16} aria-hidden="true" /> Réserver ma table · {EVENT.phoneDisplay}
               </a>
               <a className="ev-btn ev-btn--ghost" href={mapsUrl()} target="_blank" rel="noopener noreferrer">
                 <Navigation size={16} aria-hidden="true" /> Itinéraire
@@ -126,7 +135,7 @@ export default function Evenement() {
       </section>
 
       <section className="evp-more">
-        <p>Envie de découvrir la carte avant la soirée ?</p>
+        <p>{EVENT.motto} Envie de découvrir la carte avant la soirée ?</p>
         <div className="ev-actions ev-actions--center">
           <Link className="ev-btn ev-btn--ghost" to="/menu-soir">Menu du soir</Link>
           <Link className="ev-btn ev-btn--ghost" to="/carte">Notre carte</Link>

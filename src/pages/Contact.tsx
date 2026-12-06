@@ -59,7 +59,7 @@ const Contact = () => {
           <div className="header-double-line"></div>
         </div>
       </div>
-      {/* ✨ Événement : annonce Danys' Prelude */}
+      {/* ✨ Événement : annonce Buffet à volonté du 12 décembre */}
       <EventMenuBand />
 
       <div className="contact-container">

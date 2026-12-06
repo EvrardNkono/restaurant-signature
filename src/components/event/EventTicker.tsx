@@ -6,19 +6,21 @@ export default function EventTicker() {
 
   const item = (
     <>
-      <span className="ev-ticker-script">{EVENT.artist} {EVENT.name}</span>
+      <span className="ev-ticker-script">{EVENT.title}</span>
       <span className="ev-ticker-dot" aria-hidden="true">✦</span>
-      <span>{EVENT.kind}</span>
+      <span>{EVENT.subtitle}</span>
       <span className="ev-ticker-dot" aria-hidden="true">✦</span>
       <span>{EVENT.dateLabel}</span>
       <span className="ev-ticker-dot" aria-hidden="true">✦</span>
       <span>{EVENT.timeLabel}</span>
       <span className="ev-ticker-dot" aria-hidden="true">✦</span>
+      <span>{EVENT.price} {EVENT.priceNote}</span>
+      <span className="ev-ticker-dot" aria-hidden="true">✦</span>
     </>
   );
 
   return (
-    <div className="ev-ticker" role="note" aria-label={`${EVENT.artist} ${EVENT.name}, ${EVENT.kind}, ${EVENT.dateLabel}`}>
+    <div className="ev-ticker" role="note" aria-label={`${EVENT.title}, ${EVENT.subtitle}, ${EVENT.dateLabel}, ${EVENT.price} ${EVENT.priceNote}`}>
       <div className="ev-ticker-track" aria-hidden="true">
         <div className="ev-ticker-group">{item}{item}</div>
         <div className="ev-ticker-group">{item}{item}</div>

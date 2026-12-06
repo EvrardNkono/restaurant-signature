@@ -18,15 +18,15 @@ export default function EventBanner() {
   if (!visible) return null;
 
   return (
-    <div className="ev-banner" role="region" aria-label="Événement à venir">
+    <div className="ev-banner" role="region" aria-label="Événement à venir : buffet à volonté le 12 décembre">
       <Link to={EVENT.path} className="ev-banner-link">
         <Sparkles size={14} aria-hidden="true" className="ev-banner-spark" />
         <span className="ev-banner-text">
-          <b>{EVENT.artist} {EVENT.name}</b>
+          <b>{EVENT.title}</b>
           <span className="ev-banner-sep">·</span>
-          {EVENT.announce}
+          <span className="ev-banner-date">{EVENT.dateShort} · {EVENT.timeShort}</span>
           <span className="ev-banner-sep">·</span>
-          <span className="ev-banner-date">{EVENT.dateShort} · 19h30</span>
+          <span className="ev-banner-price">{EVENT.price}</span>
         </span>
         <span className="ev-banner-cta">Découvrir</span>
       </Link>

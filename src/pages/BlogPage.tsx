@@ -104,7 +104,7 @@ export default function BlogPage() {
           </p>
         </div>
       </section>
-      {/* ✨ Événement : annonce Danys' Prelude */}
+      {/* ✨ Événement : annonce Buffet à volonté du 12 décembre */}
       <EventMenuBand />
 
       {/* CONTROLES */}

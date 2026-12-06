@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, CalendarDays, Clock, MapPin } from "lucide-react";
-import { EVENT, isEventActive } from "../../config/event";
+import { EVENT, EVENT_FULL_NAME, isEventActive } from "../../config/event";
 import EventCountdown from "./EventCountdown";
 
 /** Grande section de mise en avant — affichée sur l'accueil juste après le Hero. */
@@ -14,20 +14,20 @@ export default function EventSection() {
         <Link to={EVENT.path} className="ev-poster-frame" aria-label="Voir les détails de l'événement">
           <img
             src={EVENT.posterSmall}
-            alt={`Affiche : ${EVENT.artist} ${EVENT.name}, ${EVENT.kind}`}
+            alt={`Affiche : ${EVENT_FULL_NAME}, ${EVENT.dateLabel}, ${EVENT.price} ${EVENT.priceNote}`}
             width={640}
-            height={906}
+            height={640}
             loading="lazy"
           />
         </Link>
 
         <div className="ev-section-content">
-          <p className="ev-eyebrow">{EVENT.announce} · Restaurant Signature présente</p>
+          <p className="ev-eyebrow">{EVENT.announce}</p>
           <h2 id="ev-section-title" className="ev-title">
-            <span className="ev-script">{EVENT.artist}</span>
-            <span className="ev-prelude">{EVENT.name}</span>
+            <span className="ev-script ev-script--title">{EVENT.title}</span>
+            <span className="ev-prelude">{EVENT.subtitle}</span>
           </h2>
-          <p className="ev-kind">{EVENT.kind}</p>
+          <p className="ev-kind">{EVENT.teaser}</p>
           <div className="ev-rule" aria-hidden="true" />
           <p className="ev-tagline">{EVENT.tagline}</p>
 
@@ -37,12 +37,21 @@ export default function EventSection() {
             <li><MapPin size={18} aria-hidden="true" /> {EVENT.address}</li>
           </ul>
 
+          <div className="ev-price" aria-label={`Prix : ${EVENT.price} ${EVENT.priceNote}`}>
+            <span className="ev-price-label">Prix</span>
+            <strong>{EVENT.price}</strong>
+            <span className="ev-price-note">{EVENT.priceNote}</span>
+          </div>
+          <ul className="ev-chips">
+            {EVENT.highlights.map((h) => <li key={h}>{h}</li>)}
+          </ul>
+
           <p className="ev-countdown-label">Plus que</p>
           <EventCountdown />
 
           <div className="ev-actions">
             <a className="ev-btn ev-btn--gold" href={`tel:${EVENT.phoneTel}`}>
-              <Phone size={16} aria-hidden="true" /> Réserver · {EVENT.phoneDisplay}
+              <Phone size={16} aria-hidden="true" /> Réserver ma table · {EVENT.phoneDisplay}
             </a>
             <Link className="ev-btn ev-btn--ghost" to={EVENT.path}>Tous les détails</Link>
           </div>

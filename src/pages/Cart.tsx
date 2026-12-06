@@ -518,7 +518,7 @@ export default function Cart() {
           <div className="header-double-line"></div>
         </div>
       </div>
-      {/* ✨ Événement : annonce Danys' Prelude */}
+      {/* ✨ Événement : annonce Buffet à volonté du 12 décembre */}
       <EventMenuBand />
 
       {/* ✅ BANNIÈRE D'INFORMATION - dynamique avec weekend */}

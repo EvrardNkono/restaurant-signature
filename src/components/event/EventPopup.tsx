@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { X, Phone } from "lucide-react";
-import { EVENT, isEventActive } from "../../config/event";
+import { EVENT, EVENT_FULL_NAME, isEventActive } from "../../config/event";
 
 const KEY = "rs_event_popup_shown";
 
@@ -56,7 +56,7 @@ export default function EventPopup() {
         className="ev-popup"
         role="dialog"
         aria-modal="true"
-        aria-label={`${EVENT.artist} ${EVENT.name} — ${EVENT.kind}`}
+        aria-label={EVENT_FULL_NAME}
         onClick={(e) => e.stopPropagation()}
       >
         <button ref={closeRef} className="ev-popup-close" onClick={() => setOpen(false)} aria-label="Fermer">
@@ -65,12 +65,12 @@ export default function EventPopup() {
         <img
           className="ev-popup-img"
           src={EVENT.posterSmall}
-          alt={`Affiche : ${EVENT.artist} ${EVENT.name}, ${EVENT.kind}, ${EVENT.dateLabel}, ${EVENT.timeLabel}`}
+          alt={`Affiche : ${EVENT_FULL_NAME}, ${EVENT.dateLabel}, ${EVENT.timeLabel}, ${EVENT.price} ${EVENT.priceNote}`}
           width={640}
-          height={906}
+          height={640}
         />
         <div className="ev-popup-body">
-          <p className="ev-popup-announce">{EVENT.announce} ✦</p>
+          <p className="ev-popup-announce">{EVENT.title} · {EVENT.price} {EVENT.priceNote} ✦</p>
           <p className="ev-popup-date">{EVENT.dateLabel} · {EVENT.timeLabel}</p>
           <div className="ev-popup-actions">
             <a className="ev-btn ev-btn--gold" href={`tel:${EVENT.phoneTel}`}>

@@ -11,16 +11,16 @@ export default function EventMenuBand() {
   if (!isEventActive()) return null;
 
   return (
-    <aside className="ev-menu-band" aria-label={`Événement ${EVENT.artist} ${EVENT.name}`}>
+    <aside className="ev-menu-band" aria-label={`Événement : ${EVENT.title}`}>
       <Link to={EVENT.path} className="ev-menu-band-poster" aria-label="Voir l'événement">
-        <img src={EVENT.posterSmall} alt="" width={64} height={90} loading="lazy" />
+        <img src={EVENT.posterSmall} alt="" width={64} height={64} loading="lazy" />
       </Link>
 
       <div className="ev-menu-band-text">
-        <p className="ev-eyebrow">{EVENT.announce} · Réservez votre soirée</p>
+        <p className="ev-eyebrow">Samedi 12 décembre · Réservez votre table</p>
         <p className="ev-menu-band-title">
-          <span className="ev-menu-band-script">{EVENT.artist} {EVENT.name}</span>
-          <span className="ev-menu-band-kind">{EVENT.kind}</span>
+          <span className="ev-menu-band-script">{EVENT.title}</span>
+          <span className="ev-menu-band-kind">{EVENT.subtitle} · {EVENT.price}</span>
         </p>
         <p className="ev-menu-band-sub">
           {EVENT.dateLabel} · {EVENT.timeLabel}

@@ -3,7 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-// ✨ Événement « Danys' Prelude » — chargés en dernier pour l'emporter sur les styles existants
+// ✨ Événement « Buffet à volonté du 12 décembre » — chargés en dernier pour l'emporter sur les styles existants
 import './styles/event.css'
 import './styles/event-theme-extra.css'
 import './styles/event-theme.css'

@@ -49,7 +49,7 @@ export default function Home() {
         ctaText="Commander"
       />
 
-      {/* ✨ ÉVÉNEMENT — Danys' Prelude (disparaît tout seul après la date) */}
+      {/* ✨ ÉVÉNEMENT — Buffet à volonté du 12 décembre (disparaît tout seul après la date) */}
       <EventTicker />
       <EventSection />
 

@@ -1,16 +1,16 @@
 /* =====================================================================
-   ÉVÉNEMENT « DANYS' PRELUDE » — composants (bandeau, section, popup…)
-   Palette émeraude & or (les variables --ev-ruby-* contiennent désormais les verts émeraude).
+   ÉVÉNEMENT « BUFFET À VOLONTÉ — 12 DÉCEMBRE » — composants (bandeau, section, popup…)
+   Palette bordeaux & or (les variables --ev-ruby-* contiennent désormais les bordeaux).
    Tout est préfixé .ev- pour ne rien casser du reste du site.
    ===================================================================== */
 
 :root {
-  --ev-ruby-950: #031a13;
-  --ev-ruby-900: #04281d;
-  --ev-ruby-800: #063d2c;
-  --ev-ruby-700: #0a5740;
-  --ev-ruby-600: #0d7355;
-  --ev-red: #12a57b;
+  --ev-ruby-950: #190407;
+  --ev-ruby-900: #26060a;
+  --ev-ruby-800: #3a090f;
+  --ev-ruby-700: #530e17;
+  --ev-ruby-600: #6e121e;
+  --ev-red: #9e192b;
   --ev-orange: #d4af37;
   --ev-gold-1: #f6e7b0;
   --ev-gold-2: #d4af37;
@@ -38,14 +38,14 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   display: flex;
   align-items: center;
   background: linear-gradient(90deg, var(--ev-ruby-900), var(--ev-ruby-700) 50%, var(--ev-ruby-900));
-  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+  border-bottom: 1px solid rgba(212,175,55, 0.55);
   color: var(--ev-gold-1);
   overflow: hidden;
 }
 .ev-banner::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(100deg, transparent 35%, rgba(246, 231, 176, 0.22) 50%, transparent 65%);
+  background: linear-gradient(100deg, transparent 35%, rgba(246,231,176, 0.22) 50%, transparent 65%);
   transform: translateX(-100%);
   animation: ev-shimmer 6s ease-in-out infinite;
   pointer-events: none;
@@ -74,7 +74,7 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   display: grid; place-items: center;
   background: transparent; border: 0; color: var(--ev-gold-1); cursor: pointer; z-index: 2;
 }
-.ev-banner-close:hover { background: rgba(246, 231, 176, 0.16); }
+.ev-banner-close:hover { background: rgba(246,231,176, 0.16); }
 .ev-banner-link:focus-visible, .ev-banner-close:focus-visible { outline: 2px solid var(--ev-gold-1); outline-offset: -3px; }
 
 @media (max-width: 760px) {
@@ -97,7 +97,7 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   line-height: 1.05;
   background: var(--ev-gold-grad);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.35));
+  filter: drop-shadow(0 4px 18px rgba(212,175,55, 0.35));
   padding: 0 0.1em;
 }
 .ev-prelude {
@@ -117,7 +117,7 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   width: 140px; height: 2px; margin: 18px 0;
   background: linear-gradient(90deg, var(--ev-gold-2), transparent);
 }
-.ev-tagline { color: rgba(255, 244, 210, 0.82); font-size: 1rem; line-height: 1.7; max-width: 46ch; margin: 0 0 18px; }
+.ev-tagline { color: rgba(255,244,210, 0.82); font-size: 1rem; line-height: 1.7; max-width: 46ch; margin: 0 0 18px; }
 .ev-note { margin: 14px 0 0; font-size: 0.82rem; letter-spacing: 0.08em; color: var(--ev-gold-1); }
 
 /* ---------- Boutons ---------- */
@@ -129,10 +129,10 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   cursor: pointer; border: 1.5px solid transparent;
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
-.ev-btn--gold { background: var(--ev-gold-grad); color: var(--ev-ruby-900); box-shadow: 0 8px 26px rgba(212, 175, 55, 0.3); }
-.ev-btn--gold:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(212, 175, 55, 0.5); }
-.ev-btn--ghost { background: transparent; color: var(--ev-gold-1); border-color: rgba(212, 175, 55, 0.7); }
-.ev-btn--ghost:hover { background: rgba(212, 175, 55, 0.14); color: #fff4d2; transform: translateY(-2px); }
+.ev-btn--gold { background: var(--ev-gold-grad); color: var(--ev-ruby-900); box-shadow: 0 8px 26px rgba(212,175,55, 0.3); }
+.ev-btn--gold:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(212,175,55, 0.5); }
+.ev-btn--ghost { background: transparent; color: var(--ev-gold-1); border-color: rgba(212,175,55, 0.7); }
+.ev-btn--ghost:hover { background: rgba(212,175,55, 0.14); color: #fff4d2; transform: translateY(-2px); }
 .ev-btn:focus-visible { outline: 3px solid var(--ev-gold-1); outline-offset: 3px; }
 .ev-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .ev-actions--center { justify-content: center; }
@@ -141,12 +141,12 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
 .ev-countdown { display: flex; gap: 10px; margin: 6px 0 4px; flex-wrap: wrap; }
 .ev-count-cell {
   min-width: 74px; padding: 10px 8px; text-align: center; border-radius: 14px;
-  background: linear-gradient(160deg, rgba(10,87,64, 0.9), rgba(3,26,19, 0.9));
-  border: 1px solid rgba(212, 175, 55, 0.5);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(160deg, rgba(83,14,23, 0.9), rgba(25,4,7, 0.9));
+  border: 1px solid rgba(212,175,55, 0.5);
+  box-shadow: inset 0 0 18px rgba(0,0,0, 0.35);
 }
 .ev-count-cell strong { display: block; font-family: var(--ev-caps); font-size: 1.7rem; line-height: 1.1; color: var(--ev-gold-1); font-variant-numeric: tabular-nums; }
-.ev-count-cell span { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 244, 210, 0.7); }
+.ev-count-cell span { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,244,210, 0.7); }
 .ev-countdown--live { font-family: var(--ev-caps); font-size: 1.2rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ev-gold-1); align-items: center; }
 .ev-live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ev-orange); box-shadow: 0 0 0 0 rgba(212,175,55, 0.7); animation: ev-pulse 1.6s infinite; }
 
@@ -156,14 +156,14 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   padding: 90px 6vw;
   background:
     radial-gradient(circle at 12% 20%, rgba(212,175,55, 0.22), transparent 42%),
-    radial-gradient(circle at 88% 85%, rgba(16,163,122, 0.35), transparent 45%),
+    radial-gradient(circle at 88% 85%, rgba(156,23,41, 0.35), transparent 45%),
     linear-gradient(160deg, var(--ev-ruby-700), var(--ev-ruby-950));
-  border-top: 1px solid rgba(212, 175, 55, 0.5);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+  border-top: 1px solid rgba(212,175,55, 0.5);
+  border-bottom: 1px solid rgba(212,175,55, 0.5);
 }
 .ev-section-glow {
   position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(246, 231, 176, 0.5) 1px, transparent 1.5px);
+  background-image: radial-gradient(rgba(246,231,176, 0.5) 1px, transparent 1.5px);
   background-size: 46px 46px; opacity: 0.12;
 }
 .ev-section-inner {
@@ -173,7 +173,7 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
 .ev-poster-frame {
   display: block; padding: 8px; border-radius: 6px;
   background: var(--ev-gold-grad);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 90px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 30px 70px rgba(0,0,0, 0.55), 0 0 90px rgba(212,175,55, 0.25);
   transform: rotate(-1.6deg); transition: transform 0.5s ease;
 }
 .ev-poster-frame:hover { transform: rotate(0deg) scale(1.02); }
@@ -197,21 +197,21 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
 .ev-popup-overlay {
   position: fixed; inset: 0; z-index: 10050;
   display: grid; place-items: center; padding: 16px;
-  background: rgba(2,18,13, 0.8); backdrop-filter: blur(6px);
+  background: rgba(17,3,5, 0.8); backdrop-filter: blur(6px);
   animation: ev-fade 0.35s ease both;
 }
 .ev-popup {
   position: relative; width: 100%; max-width: 410px; max-height: 94vh; overflow-y: auto;
-  border-radius: 14px; border: 1.5px solid rgba(212, 175, 55, 0.75);
+  border-radius: 14px; border: 1.5px solid rgba(212,175,55, 0.75);
   background: linear-gradient(180deg, var(--ev-ruby-800), var(--ev-ruby-950));
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 80px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 30px 90px rgba(0,0,0, 0.7), 0 0 80px rgba(212,175,55, 0.2);
   animation: ev-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
 .ev-popup-img { display: block; width: 100%; height: auto; }
 .ev-popup-close {
   position: absolute; top: 10px; right: 10px; z-index: 2;
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(2,18,13, 0.75); color: var(--ev-gold-1); border: 1px solid rgba(212, 175, 55, 0.7); cursor: pointer;
+  background: rgba(17,3,5, 0.75); color: var(--ev-gold-1); border: 1px solid rgba(212,175,55, 0.7); cursor: pointer;
 }
 .ev-popup-close:hover { background: var(--ev-gold-2); color: var(--ev-ruby-900); }
 .ev-popup-close:focus-visible { outline: 3px solid var(--ev-gold-1); outline-offset: 2px; }
@@ -225,14 +225,14 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px;
   padding: 18px 5vw; text-align: center;
   background: linear-gradient(90deg, var(--ev-ruby-900), var(--ev-ruby-700), var(--ev-ruby-900));
-  border-top: 1px solid rgba(212, 175, 55, 0.6);
-  color: rgba(255, 244, 210, 0.9); font-size: 0.9rem;
+  border-top: 1px solid rgba(212,175,55, 0.6);
+  color: rgba(255,244,210, 0.9); font-size: 0.9rem;
 }
 .ev-footer-strip p { margin: 0; }
 .ev-footer-script { font-family: var(--ev-script); font-size: 1.9rem; color: var(--ev-gold-1); margin-right: 4px; }
 .ev-footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
 .ev-footer-links a { color: var(--ev-gold-1); font-weight: 600; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 4px; }
-.ev-footer-links a:hover { color: #fff; }
+.ev-footer-links a:hover { color: #ffffff; }
 
 /* ---------- Lien « Événement » de la navbar ---------- */
 .nav-links a.nav-event, .mobile-link-main.nav-event { position: relative; }
@@ -259,24 +259,24 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   position: relative; overflow: hidden;
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 26px;
   width: calc(100% - 32px); max-width: 1100px; margin: 30px auto; padding: 18px 28px;
-  border-radius: 18px; border: 1px solid rgba(212, 175, 55, 0.7);
+  border-radius: 18px; border: 1px solid rgba(212,175,55, 0.7);
   background:
     radial-gradient(circle at 8% 0%, rgba(212,175,55, 0.28), transparent 45%),
-    radial-gradient(circle at 100% 100%, rgba(16,163,122, 0.35), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(156,23,41, 0.35), transparent 50%),
     linear-gradient(135deg, var(--ev-ruby-700), var(--ev-ruby-950));
-  box-shadow: 0 18px 50px rgba(3,35,25, 0.35), inset 0 0 0 1px rgba(246, 231, 176, 0.08);
+  box-shadow: 0 18px 50px rgba(33,5,8, 0.35), inset 0 0 0 1px rgba(246,231,176, 0.08);
   color: #fff4d2; text-align: left;
 }
 .ev-menu-band::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent 38%, rgba(246, 231, 176, 0.14) 50%, transparent 62%);
+  background: linear-gradient(100deg, transparent 38%, rgba(246,231,176, 0.14) 50%, transparent 62%);
   transform: translateX(-100%); animation: ev-shimmer 7s ease-in-out infinite;
 }
 .ev-menu-band > * { position: relative; }
 .ev-menu-band-poster {
   display: block; flex-shrink: 0; padding: 3px; border-radius: 4px;
   background: var(--ev-gold-grad); transform: rotate(-3deg);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); transition: transform 0.3s ease;
+  box-shadow: 0 10px 26px rgba(0,0,0, 0.5); transition: transform 0.3s ease;
 }
 .ev-menu-band-poster:hover { transform: rotate(0) scale(1.06); }
 .ev-menu-band-poster img { display: block; width: 64px; height: auto; border-radius: 2px; }
@@ -289,7 +289,7 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
   padding-right: 0.1em;
 }
 .ev-menu-band-kind { font-family: var(--ev-caps); font-size: 0.9rem; letter-spacing: 0.26em; text-transform: uppercase; color: #fff4d2; }
-.ev-menu-band-sub { margin: 4px 0 0; font-size: 0.86rem; color: rgba(255, 244, 210, 0.82); }
+.ev-menu-band-sub { margin: 4px 0 0; font-size: 0.86rem; color: rgba(255,244,210, 0.82); }
 .ev-menu-band-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .ev-menu-band .ev-btn { min-height: 44px; padding: 0 20px; }
 .ev-menu-band .ev-countdown { margin: 0; flex-wrap: nowrap; }
@@ -316,10 +316,10 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
 .ev-ticker {
   position: relative; overflow: hidden; width: 100%;
   background: var(--ev-gold-grad);
-  border-top: 1px solid rgba(4, 40, 29, 0.35);
-  border-bottom: 1px solid rgba(4, 40, 29, 0.35);
+  border-top: 1px solid rgba(38,6,10, 0.35);
+  border-bottom: 1px solid rgba(38,6,10, 0.35);
   color: var(--ev-ruby-900);
-  box-shadow: 0 8px 30px rgba(3, 26, 19, 0.25);
+  box-shadow: 0 8px 30px rgba(25,4,7, 0.25);
 }
 .ev-ticker-track { display: flex; width: max-content; animation: ev-marquee 38s linear infinite; }
 .ev-ticker:hover .ev-ticker-track { animation-play-state: paused; }
@@ -353,3 +353,49 @@ body.has-event-banner .navbar { top: var(--event-banner-h); }
 .cart-page .ev-menu-band, .contact-page .ev-menu-band, .about-page .ev-menu-band { margin-top: 22px; }
 
 @media (prefers-reduced-motion: reduce) { .ev-ticker-track { animation: none; } }
+
+
+/* =====================================================================
+   BUFFET À VOLONTÉ — ajouts (prix, pastilles, titre, affiche carrée)
+   ===================================================================== */
+.ev-script--title { font-size: clamp(3rem, 7.4vw, 5.2rem); }
+.ev-prelude { letter-spacing: 0.4em; }
+.ev-banner-price {
+  display: inline-block; padding: 1px 9px; border-radius: 100px;
+  background: var(--ev-gold-grad); color: var(--ev-ruby-900); font-weight: 700; letter-spacing: 0.05em;
+}
+
+/* Bloc prix */
+.ev-price {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0; margin: 4px 0 14px;
+  padding: 12px 34px 10px; border-radius: 18px;
+  background: linear-gradient(160deg, var(--ev-ruby-600), var(--ev-ruby-900));
+  border: 1.5px solid var(--ev-gold-2);
+  box-shadow: 0 10px 30px rgba(0,0,0, 0.4), inset 0 0 0 4px rgba(26,6,10, 0.6), 0 0 40px rgba(212,175,55, 0.18);
+}
+.ev-price-label { font-family: var(--ev-caps); font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ev-gold-1); }
+.ev-price strong {
+  font-family: var(--ev-caps); font-size: clamp(2.1rem, 5vw, 2.8rem); line-height: 1.1; font-weight: 700;
+  background: var(--ev-gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ev-price-note { font-size: 0.78rem; letter-spacing: 0.14em; color: rgba(255,244,210, 0.85); }
+
+/* Pastilles */
+.ev-chips { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ev-chips li {
+  padding: 7px 14px; border-radius: 100px; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ev-gold-1);
+  background: rgba(212,175,55, 0.12); border: 1px solid rgba(212,175,55, 0.5);
+}
+.ev-chips li::before { content: "✦ "; color: var(--ev-gold-2); }
+
+/* Affiche carrée */
+.ev-poster-frame { transform: rotate(-1.2deg); }
+.ev-poster-frame img { aspect-ratio: 1 / 1; object-fit: cover; }
+.ev-menu-band-poster img { height: 64px; object-fit: cover; }
+.evp-poster img { aspect-ratio: 1 / 1; object-fit: cover; }
+.evp-card--price strong em { font-style: normal; font-weight: 400; font-size: 0.8em; opacity: 0.85; }
+.evp-card--price { border-color: var(--ev-gold-2); box-shadow: 0 0 24px rgba(212,175,55, 0.18); }
+
+@media (max-width: 860px) {
+  .ev-chips { justify-content: center; }
+}
